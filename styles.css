@@ -1,0 +1,298 @@
+body {
+  background-color: #d3d4d0; /* Bakgrundsfärg för websida*/
+  color: #292924; /* Textfärg för websida */
+  font-family: 'Roboto Flex', sans-serif; /* Sätter här standard fontstil för all annan ospecificerad text */
+}
+/* Pulserande animation */
+@keyframes pulsera-h1 {
+ from {
+   text-shadow: 0 0 5px #008cff, 0 0 10px #008cff, 0 0 20px #008cff;
+ }
+ to {
+   text-shadow: 0 0 10px #7700ff, 0 0 20px #7700ff, 0 0 35px #7700ff;
+ }
+}
+/* Stil för "Hoppa till huvudinnehållet" länken */
+.skip-link {
+    /* Fäster länken/knappen så den stannar på skärmen även vid scrollning */
+    position: fixed; 
+    
+    /* Placerar länken i nedre högra hörnet, 20px från botten och från högerkant av skärm */
+    bottom: 20px; 
+    right: 20px;  
+    
+    /* Lägger på padding och styling */
+    padding: 10px 15px; 
+    background-color: #333333; 
+    color: white; 
+    text-decoration: none;
+    z-index: 1000; /* Fäster den så att den ligger över annat innehåll */
+    border-radius: 5px; /* Rundar av hörnen */
+    font-size: 0.9em; /* ändra textens storlek */
+    
+    /* Gör så att knappen ser ut som en rektangel */
+    display: block;
+}
+
+.skip-link:hover {
+    background-color: #5884fc; /* denna byter färg vid hover */
+    color: #000000
+    
+}
+/* Dölj kryssrutan och menyn som standard */
+.css-only-toggle {
+    display: none; 
+}
+
+
+.css-only-menu {
+    max-height: 0; /* Döljer menyn genom att sätta max-höjden till noll, innan detta syntes den trots icke utfälld */
+    overflow: hidden;
+    transition: max-height 0.4s ease-out; /* ease-out när menyn fälls ut */
+    
+    /* Design: Bakgrund och padding när menyn är utfälld */
+    background-color: #f7f7f7; /* bakgrundsfärg för utfälld meny */
+    padding: 0 !important; /* Tar bort eventuell padding, denna lades såhär eftersom menyn syntes trots icke utfälld */
+    border-radius: 4px;
+    margin-top: 5px; 
+    border: none !important; /* Tog bort eventuella borders */
+    
+}
+.css-only-menu ul {
+    margin: 0 !important; /* Tar bort eventuell margin */
+    padding: 15px !important; /* Lägger till padding inuti menyn */
+}
+
+/* Styla Knappen */
+.menu-label {
+    /* Gör att den ser ut som en Bootstrap-knapp och tar upp hela bredden */
+    display: block; 
+    cursor: pointer;
+    background-color: #337ab7; /* bakgrundsfärg för knappen */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 4px;
+    text-align: center; /* centrerar texten i knappen */
+    margin-bottom: 15px;
+    /* Placera knappen nära titeln i headern */
+    width: 250px; /* satte fast bredd på denna, kan byta till width: 100% om du vill att den ska fylla hela containern */
+    margin-left: 20px;
+}
+
+.css-only-toggle:checked ~ .css-only-menu {
+    max-height: 500px; 
+}
+
+/* Styla knappen annorlunda när menyn är öppen, detta kunde uteslutas men ville prova */
+.css-only-toggle:checked + .menu-label {
+    background-color: #02396d; 
+}
+
+/* Stylar navigeringslistan */
+/* Ger utrymme mellan ikon och text */
+.fa-solid, .fa-regular {
+    margin-right: 8px; 
+    color: aqua;
+    font-size: 1.2em;
+}
+/* Gör menyns listelement tydligare */
+#mainNavMenu .nav li a {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Stil för H1 - Rubrik */
+header h1 {
+  font-family: 'Indie Flower', cursive; /* Använder fontstil */
+  font-optical-sizing: auto; /* Förbättrar läsbarheten */
+  font-weight: 500; /* Halvfet stil */
+  font-style: normal; /* Normal stil */ 
+  position: relative; /* För att positionera pseudo-elementen relativt till h1 */
+  display: inline-block; /* Anpassa ramen efter textens bredd */
+  padding: 10px 10px 10px 20px; 
+  margin-left: 0;
+  white-space: nowrap; /* Förhindrar radbrytning */
+}
+
+
+/* skapar en övre vänsterdel av ramen */
+header h1::before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: -10px;
+  width: 50px;
+  height: 100%;
+  border-top: 5px solid #DAA520;
+  border-left: 5px solid #DAA520;
+  border-radius: 5px 0 0 0;
+  animation: pulsera-ram 1s infinite alternate; /* Använd pulserande animationen */
+}
+
+/* skapar en nedre högerdel av ramen */
+header h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: -10px;
+    width: 50px;
+    height: 100%;
+    border-bottom: 5px solid #DAA520;
+    border-right: 5px solid #DAA520;
+    border-radius: 0 0 5px 0;
+    animation: pulsera-ram 1s infinite alternate; /* Använd pulserande animationen */
+    }
+
+.header-icon {
+    z-index: 100 !important; 
+    font-family: 'Font Awesome 6 Free' !important;
+    font-weight: 900 !important; /* nödvändigt för solid ikoner */
+    /* Välj en mörk färg och storlek */
+    color: rgb(0, 20, 107);
+    font-size: 0.9em; 
+    margin: 0;
+    margin-top: -1px; /* Lyft upp den lite */
+    margin-left: 12px;  /* Ge lite utrymme från bindestrecket */
+}
+.header-content {
+    display: flex;
+    align-items: center; /* Centrerar allt vertikalt */
+    /* Flyttar hela gruppen 20px in */
+    margin-left: 10px; 
+}
+
+/* keyframes för pulserande animation för ramen */
+@keyframes pulsera-ram {
+    from {
+      border-color: #DAA520;
+    }
+    to {
+      border-color: #FFD700;
+    }
+}
+nav ul {
+  list-style-type: none; /* Tar bort punkter från listan */
+  padding: 0; 
+  margin: 0; 
+  /*display: flex; /* Använder flexbox för horisontell layout */
+  /*justify-content: flex-start; /* Justerar länkarna till vänster */
+  /*background-color: #888888; /* Bakgrundsfärg för navigeringsmenyn */
+  /*border-radius: 4px; /* Rundar hörnen på navigeringsmenyn */
+}
+nav li:last-child {
+  border-right: none;
+}
+nav li a {
+  display: block; /* Gör länkarna till blockelement för bättre klickbarhet */
+  padding: 14px 20px; /* Lägger till padding runt länkarna */
+  text-align: left; /* lägger texten till vänster för menyn */
+  text-decoration: none; /* Tar bort understrykning från länkarna */
+  font-family: 'Delius Unicase', cursive; /* Använder fontstil */
+  transition: background-color 0.3s, color 0.3s; /* Lägger till övergångseffekt */
+  color: #0044ff; /* Textfärg för länkarna */
+}
+nav li a:hover {
+  background-color: #333; /* Bakgrundsfärg vid hover */
+  color: #078edb; /* Textfärg vid hover */
+}
+nav li a.active {
+  background-color: #DAA520; /* Bakgrundsfärg för aktuell sida */
+  color: #292924; /* Textfärg för aktuell sida */
+  font-weight: bold; /* Fet stil för aktuell sida */
+}
+
+/* Stilar för tabellen */
+table {
+  /* border-spacing */
+  border-collapse: separate;
+  /* Lägger till x pixlar utrymme mellan varje cell */
+  border-spacing: 5px; 
+}
+
+/* Stilar för varje cell (<th> och <td>) */
+table th, table td {
+  font-family: 'Delius Unicase', cursive; /* ändrar fontstil */
+  font-weight: 400;
+  font-style: normal; 
+  
+}
+
+.table-scroll-container {
+    /* Fast höjd för att göra den scrollbar */
+    max-height: 400px;
+    /* Aktiverar scrollning inuti behållaren */
+    overflow-y: auto; 
+    /* Döljer horisontell scroll om den inte behövs, tillåts om det behövs, i detta fall förmodligen inte */
+    overflow-x: auto; 
+    margin: 20px 0;
+    /* Nedan lägger till en ram för visuell avgränsning, lättare att titta på */
+    border: 1px solid #ccc; 
+    border-radius: 5px;
+}
+.table-scroll-container table thead th {
+    /* Testar lägga till en sticky tabell */
+    position: sticky;
+    /* Fäster det 0px från toppen av den scrollande tabellen för snyggast scrollning */
+    top: 0; 
+    /* Högre z-index för att säkerställa att rubriken ligger över tabellens data */
+    z-index: 10;
+    background-color: #337ab7; /* Mörk bakgrund för rubriken */
+    color: white; /* Ljus text */
+    /* Säkerställer att Bootstrap-paddingen behålls */
+    padding: 12px 15px; 
+}
+.table-scroll-container table {
+    /* Tvingar tabellen att ta upp 100% av containerns bredd */
+    width: 100%; 
+    /* Ta bort bottenmarginalen som Bootstrap lägger till på tabeller */
+    margin-bottom: 0; 
+}
+/* Ytterligare stil för rubrikcellerna */
+.table-scroll-container table thead th {
+    background-color: #337ab7; 
+}
+
+.table-img {
+    aspect-ratio: 1 / 1; 
+    object-fit: cover; 
+    width: 100%;
+    max-width: 200px; /* Begränsar bildens maxbredd */
+    height: auto;
+    display: block; 
+    margin: 0 auto; /* Centrerar bilden horisontellt */
+
+}
+/*bredd för textkolumn*/
+.table-scroll-container table tr td:first-child {
+    max-width: 500px; /* ändrar utrymmet för textkolumn */
+    width: 70%; /* Textkolumnen får 70% */
+    word-wrap: break-word;
+    white-space: normal; 
+    vertical-align: top;
+}
+/*bredd för bildkolumn*/
+.table-scroll-container table tr td:nth-child(2) {
+    max-width: 250px; /* ändrar utrymmet för bildkolumn */
+    width: 30%; /* Bildkolumnen får 30% */
+    text-align: center; /* Centrerar bilden i cellen */
+    vertical-align: middle; 
+}
+.table-scroll-container table tr:nth-child(1) td {
+    background-color: #e7e7e7; 
+}
+.table-scroll-container table tr:nth-child(2) td {
+    background-color: #d0d4dd; 
+}
+.table-scroll-container table tr:nth-child(3) td {
+    background-color: #e7e7e7; 
+}
+
+.list-icon {
+    /* Lägger till ett mellanrum till vänster om ikonen.
+       Du kan justera värdet (t.ex. 10px, 1em) */
+    margin-left: 10px; 
+    white-space: nowrap; /* Förhindrar att ikonen bryts till en ny rad */
+    /* ändrar färg på ikon */
+    color: rgb(105, 50, 255); 
+    font-size: 1.4em; /* ändrar storlek på ikon */
+}

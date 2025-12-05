@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Foodie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Delius+Unicase:wght@400;700&family=Indie+Flower&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehållet</a>
+    
+   <header>
+    <div class="container">
+        <div class="header-content">
+        <h1>BibimBite <i class="fa-solid fa-house header-icon"></i></h1> 
+        
+        </div>
+        <input type="checkbox" id="menu-toggle" class="css-only-toggle" tabindex="-1">
+        
+        <label for="menu-toggle" class="menu-label">
+            <i class="fa-solid fa-bars"></i> Meny
+        </label>
+        
+        <nav id="mainNavMenu" class="css-only-menu" aria-label="Huvudnavigering">
+            <ul class="nav nav-pills nav-stacked">
+                <li role="presentation" class="active"><a href="index.html" aria-current="page"><i class="fa-solid fa-house"></i> Hem</a></li>
+                <li role="presentation"><a href="om.html"><i class="fa-solid fa-circle-info"></i> Om Ämnet</a></li>
+                <li role="presentation"><a href="galleri.html"><i class="fa-solid fa-image"></i> Exempel/Galleri</a></li>
+                <li role="presentation"><a href="nedladdning.html"><i class="fa-solid fa-folder-open"></i> Nedladdning</a></li>
+                <li role="presentation"><a href="kontakt.html"><i class="fa-solid fa-paper-plane"></i> Kontakt & Anmälan</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <main id="main-content" class="container">
+        <section>
+            <h2>Jamen visst ser du</h2>
+            <p>Jag har valt att skriva om detta "ämne" eftersom...<br><br>
+                Korean food is the best, Korean food is the best, Korean food is the best
+                Korean food is the best, Korean food is the best, Korean food is the best, Korean food is the best,<br> 
+                Korean food is the best, Korean food is the best, Korean food is the best, 
+                Korean food is the best, Korean food is the best, Korean food is the best, Korean food is the best,<br> 
+                Korean food is the best, Korean food is the best, Korean food is the best, 
+                Korean food is the best, Korean food is the best, Korean food is the best, Korean food is the best,<br> 
+                Korean food is the best, Korean food is the best, Korean food is the best, 
+                Korean food is the best, Korean food is the best, Korean food is the best, Korean food is the best.<br>
+                Korean food is the best, Korean food is the best, Korean food is the best,
+                Korean food is the best, Korean food is the best
+                <br><br>
+                Korean food is the best, Korean food is the best, Korean food is the best, 
+                Korean food is the best, Korean food is the best, Korean food is the best, Korean food is the best,<br>
+                Korean food is the best, Korean food is the best, Korean food is the best, 
+                Korean food is the best, Korean food is the best, Korean food is the best, Korean food is the best,<br>
+                Korean food is the best, Korean food is the best, Korean food is the best, 
+                Korean food is the best, Korean food is the best, Korean food is the best</p>
+        </section>
+
+        <section>
+            <h3>Så vad orsakar denna besatthet kring "ämnet"?</h3>
+            <ol>   
+                <li>Orsak 1</li>
+                <li>Orsak 2</li>
+                <li>Orsak 3</li>
+            </ol>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 - Nez Wennmark</p>
+        </div>
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script> 
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const currentPage = window.location.pathname.split('/').pop();
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

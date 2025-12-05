@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Foodie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd4qO5f/1n0lSg0g4M9dYl3y5lP8u+e5L8E4z4W0w0x2W0e0M2Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehållet</a>
+    
+    <header>
+    <div class="container">
+        <h1>BibimBite - Kontakt</i></h1>
+        
+        <input type="checkbox" id="menu-toggle" class="css-only-toggle" tabindex="-1">
+        
+        <label for="menu-toggle" class="menu-label">
+            <i class="fa-solid fa-bars"></i> Meny
+        </label>
+        
+        <nav id="mainNavMenu" class="css-only-menu" aria-label="Huvudnavigering">
+            <ul class="nav nav-pills nav-stacked">
+                <li role="presentation" class="active"><a href="index.html" aria-current="page"><i class="fa-solid fa-house"></i> Hem</a></li>
+                <li role="presentation"><a href="om.html"><i class="fa-solid fa-circle-info"></i> Om Ämnet</a></li>
+                <li role="presentation"><a href="galleri.html"><i class="fa-solid fa-image"></i> Exempel/Galleri</a></li>
+                <li role="presentation"><a href="nedladdning.html"><i class="fa-solid fa-folder-open"></i> Nedladdning</a></li>
+                <li role="presentation"><a href="kontakt.html"><i class="fa-solid fa-paper-plane"></i> Kontakt & Anmälan</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+    <main id="main-content" class="container">
+        <h2>Kontakt & Anmälan</h2>
+        <p>Fyll i formuläret nedan för att kontakta oss eller anmäl intresse.</p>
+
+        <section>
+            <form id="subscription-form" action="/submit_form" method="post">
+                <label for="name"><i class="glyphicon glyphicon-user"></i> Namn:</label>
+                <input type="text" id="name" name="name" required><br>
+
+                <label for="email"><i class="glyphicon glyphicon-envelope"></i> E-post:</label>
+                <input type="email" id="email" name="email" required><br>
+
+                <label for="message"><i class="glyphicon glyphicon-pencil"></i> Meddelande/Anmälan:</label><br>
+                <textarea id="message" name="message" rows="4" required></textarea><br>
+
+                <button type="submit">Skicka</button>
+            </form>
+
+            <div id="confirmation-message" style="display: none;" aria-live="polite">
+                Tack! Ditt meddelande har skickats.
+            </div>
+        </section>
+    </main>
+    <footer>
+<script>
+        document.getElementById('subscription-form').addEventListener('submit', function(event) {
+            //Förhindrar standardformulärinlämning
+            event.preventDefault(); 
+
+            //Visar ett bekräftelsemeddelande
+            document.getElementById('confirmation-message').style.display = 'block';
+
+            //Döljer formulär efter inlämning för att indikera att det är klart
+            document.getElementById('subscription-form').style.display = 'none';
+
+            // Här kan vi lägga till mer logik, exempelvis rensa fältet eller skicka datan etc. 
+            console.log("Anmälan simulerad och lyckades!");
+        });
+</script>
+        <div class="container">
+            <p>&copy; 2025 - Nez Wennmark</p>
+        </body>
+ 
+</html>
